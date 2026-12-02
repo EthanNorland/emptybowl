@@ -167,7 +167,8 @@
 
   /* Top Welcome Banner */
   .welcome-banner {
-    background: var(--panel);
+    position: relative;
+    background: #28231f;
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
@@ -178,10 +179,39 @@
   .welcome-banner-img {
     width: 100%;
     height: auto;
-    aspect-ratio: 1376 / 670;
+    aspect-ratio: 1376 / 410;
     object-fit: cover;
-    object-position: center bottom;
+    object-position: center 86%;
     display: block;
+  }
+
+  .welcome-banner-title {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    padding: 0 24px;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+    margin: 0;
+    text-shadow: 0 2px 14px rgba(20, 17, 14, 0.9);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .welcome-banner-img {
+      aspect-ratio: 1376 / 540;
+      object-position: center 88%;
+    }
+    .welcome-banner-title {
+      top: 16px;
+      font-size: clamp(22px, 6vw, 28px);
+    }
   }
 
   /* Hero Section */
@@ -1547,12 +1577,13 @@
     <div class="welcome-banner" id="welcomeBanner">
       <img
         src="header.jpg"
-        alt="2D cartoon banner reading Welcome to Empty Bowl above fresh vegetables, legumes, olive oil, nuts, and whole grains"
+        alt="2D cartoon fresh vegetables, legumes, olive oil, nuts, and whole grains along a dark stone counter"
         class="welcome-banner-img"
         width="1376"
         height="768"
         loading="eager"
       />
+      <h2 class="welcome-banner-title">Welcome to Empty Bowl</h2>
     </div>
 
     <section class="hero-card hero-split">
