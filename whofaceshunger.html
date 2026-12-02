@@ -215,13 +215,14 @@
   }
 
   .demo-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
-    transition: all 0.18s ease;
+    transition: transform 0.22s ease, border-color 0.18s ease, box-shadow 0.18s ease, border-radius 0.18s ease;
     cursor: pointer;
   }
 
@@ -234,6 +235,22 @@
   .demo-card.active {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--accent);
+    z-index: 3;
+  }
+
+  @media (min-width: 1081px) {
+    .demo-card.active,
+    .demo-card.active:hover {
+      transform: translateY(29px);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .demographic-selector:has(.demo-card[data-group="students"].active) + .profile-card {
+      border-top-left-radius: 0;
+    }
+    .demographic-selector:has(.demo-card[data-group="rural"].active) + .profile-card {
+      border-top-right-radius: 0;
+    }
   }
 
   .demo-card-img {
