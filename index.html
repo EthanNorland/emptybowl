@@ -165,6 +165,25 @@
     padding: 36px 32px 80px 32px;
   }
 
+  /* Top Welcome Banner */
+  .welcome-banner {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  .welcome-banner-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1376 / 670;
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+  }
+
   /* Hero Section */
   .hero-card {
     background: var(--panel);
@@ -1525,6 +1544,17 @@
 
   <!-- Main Content -->
   <main>
+    <div class="welcome-banner" id="welcomeBanner">
+      <img
+        src="header.jpg"
+        alt="2D cartoon banner reading Welcome to Empty Bowl above fresh vegetables, legumes, olive oil, nuts, and whole grains"
+        class="welcome-banner-img"
+        width="1376"
+        height="768"
+        loading="eager"
+      />
+    </div>
+
     <section class="hero-card hero-split">
       <div class="hero-content">
         <span class="hero-tag">Systemic Framework</span>
@@ -2045,6 +2075,7 @@ const APP = {
 const HELP_INDEX = [
   { title: "Food Insecurity Quiz", selector: "#btn-quiz-toggle", text: "Take our 12-question interactive briefing quiz to test your knowledge on hunger, definitions, and policy." },
   { title: "Home Navigation", selector: "#btn-nav-home", text: "Return to the main overview page and framework." },
+  { title: "Welcome Banner", selector: "#welcomeBanner", text: "Welcome to Empty Bowl illustrated food banner at the top of the home page." },
   { title: "Who Faces Hunger", selector: "#btn-nav-who", text: "Explore demographics and vulnerable populations." },
   { title: "Causes of Food Insecurity", selector: "#btn-nav-causes", text: "Examine economic, structural, and geographic root causes." },
   { title: "Personal Stories", selector: "#btn-nav-stories", text: "Read lived experiences from students and community members." },
