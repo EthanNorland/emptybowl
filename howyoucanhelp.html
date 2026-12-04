@@ -1718,17 +1718,13 @@ const bgMusic = document.getElementById("pageBgMusic");
 const musicBtn = document.getElementById("btn-music-toggle");
 let musicUserDisabled = false;
 let musicAwaitingGesture = false;
-const UNLOCK_EVENTS = ["click", "mousedown", "pointerup", "touchend", "keydown"];
+const UNLOCK_EVENTS = ["click", "mousedown", "pointerup", "touchstart", "touchend", "keydown"];
 
 function syncMusicButton() {
   if (!musicBtn) return;
   if (musicUserDisabled) {
     musicBtn.textContent = "🔇 Music Off (Turn On)";
     musicBtn.classList.remove("music-on");
-    musicBtn.setAttribute("aria-pressed", "false");
-  } else if (musicAwaitingGesture) {
-    musicBtn.textContent = "♪ Enable Music";
-    musicBtn.classList.add("music-on");
     musicBtn.setAttribute("aria-pressed", "false");
   } else {
     musicBtn.textContent = "🔊 Turn Off Music";
@@ -1786,11 +1782,17 @@ if (bgMusic && musicBtn) {
     }
   });
 
+  window.addEventListener("load", () => {
+    if (!musicUserDisabled && (bgMusic.paused || bgMusic.muted)) {
+      tryStartMusic();
+    }
+  });
+
   tryStartMusic();
 
   musicBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (musicUserDisabled || musicAwaitingGesture) {
+    if (musicUserDisabled) {
       musicUserDisabled = false;
       musicAwaitingGesture = false;
       bgMusic.muted = false;
@@ -1799,6 +1801,11 @@ if (bgMusic && musicBtn) {
         detachUnlockers();
         syncMusicButton();
       }).catch(() => {});
+    } else if (musicAwaitingGesture && (bgMusic.paused || bgMusic.muted)) {
+      musicUserDisabled = true;
+      musicAwaitingGesture = false;
+      detachUnlockers();
+      bgMusic.pause();
     } else {
       musicUserDisabled = true;
       musicAwaitingGesture = false;
