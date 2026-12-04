@@ -1,30 +1,33 @@
 # HANDOFF: Empty Bowl (Food Insecurity)
 
-**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main`, synced with `origin/main` — prior build commit `3e998a4`, updated by this handoff)  
-**Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `1570ede`, synced with `origin/main`)  
-**Updated:** 2026-12-04 02:12 EST  
+**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main`, synced with `origin/main` — prior build commit `c91b5cb`, updated by this handoff)  
+**Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `674453b`, synced with `origin/main`)  
+**Updated:** 2026-12-04 02:38 EST  
 **Live Deployments:**  
 - Empty Bowl: `https://ethannorland.github.io/emptybowl/`  
 - Portfolio: `https://ethannorland.github.io/`  
-**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-002`), featuring compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
+**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-002`), verified across 40 page × viewport combinations (`1440×900` desktop, `768×1024` & `1024×768` tablets, `390×844` & `360×800` phones) in headless Chrome device & touch emulation with zero overflow, zero broken images, and zero console/JS/HTTP errors. Includes compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
 
 ---
 
 ## Immediate Priority / Optional Follow-Ups
 
-1. **Verify Live GitHub Pages After Build Settles:**
-   - Open `https://ethannorland.github.io/` and confirm the hero `🥣 Empty Bowl →` pill, `#emptybowl` project showcase card + `reference/emptybowl_preview.png`, and footer link all route to `https://ethannorland.github.io/emptybowl/`.
-   - Click the top-left Empty Bowl logo (`#nav-brand`) across pages on `https://ethannorland.github.io/emptybowl/` and confirm it navigates cleanly back to `https://ethannorland.github.io/`.
+1. **Cross-Browser / Real Device Spot-Check (Live GitHub Pages):**
+   - Check `https://ethannorland.github.io/` and `https://ethannorland.github.io/emptybowl/` in physical Safari (iOS/macOS) and Firefox — headless Chrome passed 40/40 viewport & touch-emulated checks, while Firefox and iOS Simulator (`simctl`) were unavailable locally.
 2. **Cache / Build Version Alignment:**
    - Bump `VERSION` in [`sw.js`](sw.js#L3) (currently `"f00000-002"`) whenever editing cached static assets or HTML.
    - Optionally update `#aboutBuildLine` (`Build f00000-001.`, e.g., [`index.html`](index.html#L2096)) across all 7 HTML files if you want the displayed About build string synced with `sw.js` `VERSION`.
-3. **Optional Polish & Cleanup:**
-   - Run an end-to-end mobile + keyboard accessibility sweep across the vertical budget sliders (`causesoffoodinsecurity.html`), dropped-tab demographic/spectrum cards (`whofaceshunger.html`, `index.html`), audio autoplay unlock behavior (`howyoucanhelp.html`), and locator modals.
-   - Gitignored local review tooling ([`tools/markup-server.py`](tools/markup-server.py) on port `8765`, launched during this session in background task `task-1508`, plus `tools/markup-inject.js`) remains available locally for future copy/markup passes.
+3. **Optional Cleanup:**
+   - Gitignored local review tooling ([`tools/markup-server.py`](tools/markup-server.py) on port `8765`, started in background task `task-1508`, plus `tools/markup-inject.js`) remains available locally for future copy/markup passes.
 
 ---
 
 ## Recent Changes (Since `310290d` Handoff)
+
+- **Cross-Viewport Verification & Responsive Fixes (`c91b5cb` + Portfolio `674453b`):**
+  - Ran a 40-check headless Chrome CDP verification suite across all 7 Empty Bowl pages + Portfolio `index.html` (`1440×900`, `768×1024`, `1024×768`, `390×844`, `360×800`) testing layout overflow, images, audio/video elements, HTTP/console/JS errors, Help/About dialogs, spectrum tabs, demographic cards, vertical budget simulator, journal textarea, and checklist/music controls.
+  - Fixed a `3px` mobile (`360px`) horizontal overflow in [`howyoucanhelp.html`](howyoucanhelp.html) by switching `.locators-grid` to `minmax(0, 1fr)`, adding `min-width: 0` on locator panels, and allowing `.rep-external-link-btn` to wrap cleanly (`c91b5cb`).
+  - Fixed tablet (`768px`) and phone (`390px`, `360px`) overflows and clipped header `Contact`/footer links on `/Users/ethannorland/EthanNorland.github.io/index.html` via `width: min(800px, 100vw)` on `.hero-glow`, `flex-wrap: wrap` on `.footer-links`, and `@media (max-width: 600px)` wrapping for `.header-nav`/`.nav-links` (`674453b`).
 
 - **Cross-Site Linking Between Empty Bowl & Portfolio (`3e998a4` + Portfolio `1570ede`):**
   - Updated `#nav-brand` (`class="brand-group"`) across all 7 HTML pages ([`index.html`](index.html), [`whofaceshunger.html`](whofaceshunger.html), [`causesoffoodinsecurity.html`](causesoffoodinsecurity.html), [`personalstories.html`](personalstories.html), [`howyoucanhelp.html`](howyoucanhelp.html), [`quiz.html`](quiz.html), [`10 question quiz.html`](10%20question%20quiz.html)) from `./` to `https://ethannorland.github.io/` (`title="Visit Ethan Norland's portfolio website"`). Kept the `Empty Bowl` nav pill (`btn-nav-home`) pointing to `./`.
