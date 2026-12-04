@@ -1,6 +1,6 @@
 // Service Worker for Food Insecurity
 const APP_ID = "emptybowl";
-const VERSION = "f00000-001";
+const VERSION = "f00000-002";
 const CACHE = APP_ID + "-" + VERSION;
 const FILES = [
   "./",
@@ -12,6 +12,8 @@ const FILES = [
   "./quiz.html",
   "./10 question quiz.html",
   "./Food_Insecurity_Quiz.html",
+  "./header.jpg",
+  "./Open_Up_Our_Doors.mp3",
   "./Maya.jpeg",
   "./Marcus.jpeg",
   "./Evelyn.jpeg",
@@ -43,7 +45,7 @@ self.addEventListener("install", e => {
       c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))
     )
   );
-  if (!self.registration.active) self.skipWaiting();
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", e => {
@@ -66,6 +68,21 @@ self.addEventListener("message", e => {
 
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const isHtmlNav = e.request.mode === "navigate" || (e.request.headers.get("accept") || "").includes("text/html");
+  if (isHtmlNav) {
+    e.respondWith(
+      fetch(e.request)
+        .then(res => {
+          if (res.ok && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request, { ignoreSearch: true }))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;

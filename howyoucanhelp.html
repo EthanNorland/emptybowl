@@ -1718,14 +1718,16 @@ const bgMusic = document.getElementById("pageBgMusic");
 const musicBtn = document.getElementById("btn-music-toggle");
 let musicUserDisabled = false;
 let musicAwaitingGesture = false;
+const UNLOCK_EVENTS = ["click", "mousedown", "pointerup", "touchend", "keydown"];
 
 function syncMusicButton() {
+  if (!musicBtn) return;
   if (musicUserDisabled) {
     musicBtn.textContent = "🔇 Music Off (Turn On)";
     musicBtn.classList.remove("music-on");
     musicBtn.setAttribute("aria-pressed", "false");
   } else if (musicAwaitingGesture) {
-    musicBtn.textContent = "♪ Play Music";
+    musicBtn.textContent = "♪ Enable Music";
     musicBtn.classList.add("music-on");
     musicBtn.setAttribute("aria-pressed", "false");
   } else {
@@ -1735,39 +1737,72 @@ function syncMusicButton() {
   }
 }
 
-function unlockMusicOnGesture() {
+function detachUnlockers() {
+  UNLOCK_EVENTS.forEach(evt => {
+    document.removeEventListener(evt, unlockMusicOnGesture, true);
+  });
+}
+
+function tryStartMusic() {
+  if (!bgMusic || musicUserDisabled) return;
+  bgMusic.muted = false;
+  bgMusic.volume = 0.85;
+  const p = bgMusic.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      musicAwaitingGesture = false;
+      detachUnlockers();
+      syncMusicButton();
+    }).catch(() => {
+      if (musicUserDisabled) return;
+      musicAwaitingGesture = true;
+      // Silent muted pre-roll keeps audio buffered and ready for instant unmute on first interaction
+      bgMusic.muted = true;
+      bgMusic.play().catch(() => {});
+      syncMusicButton();
+      UNLOCK_EVENTS.forEach(evt => {
+        document.addEventListener(evt, unlockMusicOnGesture, { capture: true, passive: true });
+      });
+    });
+  }
+}
+
+function unlockMusicOnGesture(e) {
   if (musicUserDisabled || !musicAwaitingGesture) return;
-  bgMusic.play().then(() => {
-    musicAwaitingGesture = false;
-    syncMusicButton();
-  }).catch(() => {});
+  if (e && e.target && e.target.closest("#btn-music-toggle")) return;
+  tryStartMusic();
 }
 
 if (bgMusic && musicBtn) {
-  const playPromise = bgMusic.play();
-  if (playPromise && typeof playPromise.then === "function") {
-    playPromise.then(() => {
-      musicAwaitingGesture = false;
-      syncMusicButton();
-    }).catch(() => {
-      if (!musicUserDisabled) {
-        musicAwaitingGesture = true;
-        syncMusicButton();
-        ["pointerdown", "keydown"].forEach(evt => {
-          document.addEventListener(evt, unlockMusicOnGesture, { once: true, passive: true });
-        });
-      }
-    });
-  }
+  bgMusic.addEventListener("canplay", () => {
+    if (!musicUserDisabled && (bgMusic.paused || bgMusic.muted)) {
+      tryStartMusic();
+    }
+  }, { once: true });
+
+  window.addEventListener("pageshow", () => {
+    if (!musicUserDisabled && (bgMusic.paused || bgMusic.muted)) {
+      tryStartMusic();
+    }
+  });
+
+  tryStartMusic();
 
   musicBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (musicUserDisabled || musicAwaitingGesture) {
       musicUserDisabled = false;
       musicAwaitingGesture = false;
-      bgMusic.play().catch(() => {});
+      bgMusic.muted = false;
+      bgMusic.volume = 0.85;
+      bgMusic.play().then(() => {
+        detachUnlockers();
+        syncMusicButton();
+      }).catch(() => {});
     } else {
       musicUserDisabled = true;
+      musicAwaitingGesture = false;
+      detachUnlockers();
       bgMusic.pause();
     }
     syncMusicButton();
