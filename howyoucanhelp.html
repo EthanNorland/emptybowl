@@ -151,6 +151,16 @@
     background: var(--panel);
   }
 
+  .tool-btn.music-on {
+    border-color: #5a8f68;
+    background: rgba(70, 118, 83, 0.25);
+    color: var(--ink);
+  }
+
+  .tool-btn.music-on:hover {
+    background: rgba(70, 118, 83, 0.38);
+  }
+
   main {
     flex: 1;
     max-width: 1440px;
@@ -804,11 +814,14 @@
 
       <!-- Utility Actions -->
       <div class="header-actions">
+        <button class="tool-btn music-on" id="btn-music-toggle" type="button" aria-pressed="true" title="Turn background music on or off">🔊 Turn Off Music</button>
         <button class="tool-btn" id="btn-help-toggle" title="Searchable Help and control locator">Help (?)</button>
         <button class="tool-btn" id="btn-about-toggle" title="Project origin, author, and license">About</button>
       </div>
     </div>
   </header>
+
+  <audio id="pageBgMusic" src="Open_Up_Our_Doors.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Main Content -->
   <main>
@@ -1648,7 +1661,8 @@ const HELP_INDEX = [
   { title: "Stock Mutual Aid Fridges Pillar", selector: "#pillar-stock-fridges", text: "Provide 24/7 barrier-free mutual aid food access." },
   { title: "Choice-Based Volunteering Pillar", selector: "#pillar-choice-volunteering", text: "Support pantries that uphold dignity through client choice." },
   { title: "Advocate for Policy Change Pillar", selector: "#pillar-advocate-policy", text: "Campaign for student SNAP expansion and structural reform." },
-  { title: "Find Federal & State Legislators", selector: "#repFinderBox", text: "Look up your federal and state legislators on Plural Policy for food policy reform." }
+  { title: "Find Federal & State Legislators", selector: "#repFinderBox", text: "Look up your federal and state legislators on Plural Policy for food policy reform." },
+  { title: "Background Music Toggle", selector: "#btn-music-toggle", text: "Turn Open Up Our Doors background music off or back on." }
 ];
 
 const helpDialog = document.getElementById("helpDialog");
@@ -1698,6 +1712,67 @@ versionChip.onclick = () => {
   versionChip.textContent = "f00000-001 (verified)";
   setTimeout(() => versionChip.textContent = "f00000-001 ↻", 1500);
 };
+
+// Background Music Controller ("Open_Up_Our_Doors.mp3")
+const bgMusic = document.getElementById("pageBgMusic");
+const musicBtn = document.getElementById("btn-music-toggle");
+let musicUserDisabled = false;
+let musicAwaitingGesture = false;
+
+function syncMusicButton() {
+  if (musicUserDisabled) {
+    musicBtn.textContent = "🔇 Music Off (Turn On)";
+    musicBtn.classList.remove("music-on");
+    musicBtn.setAttribute("aria-pressed", "false");
+  } else if (musicAwaitingGesture) {
+    musicBtn.textContent = "♪ Play Music";
+    musicBtn.classList.add("music-on");
+    musicBtn.setAttribute("aria-pressed", "false");
+  } else {
+    musicBtn.textContent = "🔊 Turn Off Music";
+    musicBtn.classList.add("music-on");
+    musicBtn.setAttribute("aria-pressed", "true");
+  }
+}
+
+function unlockMusicOnGesture() {
+  if (musicUserDisabled || !musicAwaitingGesture) return;
+  bgMusic.play().then(() => {
+    musicAwaitingGesture = false;
+    syncMusicButton();
+  }).catch(() => {});
+}
+
+if (bgMusic && musicBtn) {
+  const playPromise = bgMusic.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise.then(() => {
+      musicAwaitingGesture = false;
+      syncMusicButton();
+    }).catch(() => {
+      if (!musicUserDisabled) {
+        musicAwaitingGesture = true;
+        syncMusicButton();
+        ["pointerdown", "keydown"].forEach(evt => {
+          document.addEventListener(evt, unlockMusicOnGesture, { once: true, passive: true });
+        });
+      }
+    });
+  }
+
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (musicUserDisabled || musicAwaitingGesture) {
+      musicUserDisabled = false;
+      musicAwaitingGesture = false;
+      bgMusic.play().catch(() => {});
+    } else {
+      musicUserDisabled = true;
+      bgMusic.pause();
+    }
+    syncMusicButton();
+  });
+}
 
 window.__markupContext = () => ({
   screen: "how-you-can-help",
