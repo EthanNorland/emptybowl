@@ -814,7 +814,7 @@
 
       <!-- Utility Actions -->
       <div class="header-actions">
-        <button class="tool-btn music-on" id="btn-music-toggle" type="button" aria-pressed="true" title="Turn background music on or off">🔊 Turn Off Music</button>
+        <button class="tool-btn music-on" id="btn-music-toggle" type="button" aria-pressed="true" title="Turn background music on or off">Turn Off Music</button>
         <button class="tool-btn" id="btn-help-toggle" title="Searchable Help and control locator">Help (?)</button>
         <button class="tool-btn" id="btn-about-toggle" title="Project origin, author, and license">About</button>
       </div>
@@ -878,7 +878,7 @@
       <section class="pantry-finder-panel" id="pantryFinderBox">
         <div class="pantry-finder-header">
           <div class="pantry-finder-title-row">
-            <h2 class="pantry-finder-title">📍 Find Nearby Pantries &amp; Food Banks</h2>
+            <h2 class="pantry-finder-title">Find Nearby Pantries &amp; Food Banks</h2>
             <span class="pantry-finder-tag">Direct Aid Locator</span>
           </div>
           <p class="pantry-finder-sub">
@@ -901,7 +901,7 @@
       <section class="rep-finder-panel" id="repFinderBox">
         <div class="rep-finder-header">
           <div class="rep-finder-title-row">
-            <h2 class="rep-finder-title">🏛️ Find Your Federal &amp; State Legislators</h2>
+            <h2 class="rep-finder-title">Find Your Federal &amp; State Legislators</h2>
             <span class="rep-finder-tag">Policy &amp; Legislation</span>
           </div>
           <p class="rep-finder-sub">
@@ -1723,11 +1723,11 @@ const UNLOCK_EVENTS = ["click", "mousedown", "pointerup", "touchstart", "touchen
 function syncMusicButton() {
   if (!musicBtn) return;
   if (musicUserDisabled) {
-    musicBtn.textContent = "🔇 Music Off (Turn On)";
+    musicBtn.textContent = "Music Off (Turn On)";
     musicBtn.classList.remove("music-on");
     musicBtn.setAttribute("aria-pressed", "false");
   } else {
-    musicBtn.textContent = "🔊 Turn Off Music";
+    musicBtn.textContent = "Turn Off Music";
     musicBtn.classList.add("music-on");
     musicBtn.setAttribute("aria-pressed", "true");
   }
