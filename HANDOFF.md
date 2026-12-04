@@ -1,65 +1,70 @@
 # HANDOFF: Empty Bowl (Food Insecurity)
 
-**Current Build:** `f00000-001` (HEAD: `310290d` on `main`, synced with `origin/main`)  
-**Updated:** 2026-11-24 21:57 EST  
-**Live Deployment:** `https://EthanNorland.github.io/emptybowl/`  
-**Status:** 5 main pages + standalone quiz pages deployed on Warm Stone / Driftwood (`#2b2520`) theme with 2D editorial cartoon illustrations across 3.75 of the 4 illustrated pages; 1 remaining photo on `howyoucanhelp.html` is queued behind `gemini-3.1-flash-image` quota reset (`2026-11-25T06:26:44Z` / `1:26 AM EST`).
+**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main`, synced with `origin/main` — prior build commit `3e998a4`, updated by this handoff)  
+**Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `1570ede`, synced with `origin/main`)  
+**Updated:** 2026-12-04 02:12 EST  
+**Live Deployments:**  
+- Empty Bowl: `https://ethannorland.github.io/emptybowl/`  
+- Portfolio: `https://ethannorland.github.io/`  
+**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-002`), featuring compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
 
 ---
 
-## Immediate Priority / What's Next
+## Immediate Priority / Optional Follow-Ups
 
-1. **Convert the remaining photograph on `howyoucanhelp.html` to a 2D cartoon (after `2026-11-25T06:26:44Z` / `1:26:44 AM EST`):**
-   - **Target file:** [`advocating for policy change.jpeg`](advocating%20for%20policy%20change.jpeg) (currently still the original `2752×1536` JPEG photograph).
-   - **Why incomplete:** The `image-generator` subagent hit `429 Too Many Requests` (`RESOURCE_EXHAUSTED` on `gemini-3.1-flash-image`) reporting quota reset in `3h34m44s` (`2026-11-25T06:26:44Z`).
-   - **Action when unblocked:**
-     1. Generate a 16:9 (`1376×768` JPEG) hand-drawn 2D editorial cartoon conversion of `advocating for policy change.jpeg` matching the exact ink-outline + muted earthy gouache/watercolor style of [`financial donation.jpeg`](financial%20donation.jpeg), [`stocking mutual adie fridge.jpeg`](stocking%20mutual%20adie%20fridge.jpeg), and [`Choice-Based Volunteering.jpeg`](Choice-Based%20Volunteering.jpeg). Preserve crisp legible lettering for `"Expand SNAP for Community College Students"` on the two witness signs.
-     2. Copy over [`advocating for policy change.jpeg`](advocating%20for%20policy%20change.jpeg) and update `width="2752" height="1536"` to `width="1376" height="768"` in [`howyoucanhelp.html`](howyoucanhelp.html#L853).
-     3. Verify `howyoucanhelp.html` in headless Chrome (`--user-data-dir=/tmp/chrome-headless-check --dump-dom`), commit, and push to `origin/main`.
-2. **Optional follow-ups:**
-   - Bump `CACHE_NAME` in [`sw.js`](sw.js) so returning PWA/browser visitors immediately fetch the updated cartoon assets instead of serving older cached JPEGs.
-   - Check whether [`causesoffoodinsecurity.html`](causesoffoodinsecurity.html) or any secondary assets need visual updates, and run an end-to-end keyboard navigation, screen-reader accessibility, and mobile viewport audit on GitHub Pages.
-
----
-
-## Recent Changes (Since Last Handoff)
-
-- **`310290d` — `howyoucanhelp.html` (3 of 4 Action Cards):** Converted [`financial donation.jpeg`](financial%20donation.jpeg), [`stocking mutual adie fridge.jpeg`](stocking%20mutual%20adie%20fridge.jpeg), and [`Choice-Based Volunteering.jpeg`](Choice-Based%20Volunteering.jpeg) to `1376×768` 2D cartoon JPEGs; updated `stocking mutual adie fridge.jpeg` dimensions in [`howyoucanhelp.html`](howyoucanhelp.html#L835) to `1376×768`.
-- **`4c16814` — `personalstories.html` Portraits:** Converted [`Maya.jpeg`](Maya.jpeg), [`Marcus.jpeg`](Marcus.jpeg), and [`Evelyn.jpeg`](Evelyn.jpeg) to `1024×1024` 2D cartoon portraits and updated their `alt` attributes (`"2D cartoon portrait of Maya|Marcus|Evelyn"`).
-- **`ebc78cb` — `whofaceshunger.html` Demographic Cards:** Converted all 5 selector photographs ([`College & University students.jpeg`](College%20&%20University%20students.jpeg), [`families with children.jpeg`](families%20with%20children.jpeg), [`low-wage workers.jpeg`](low-wage%20workers.jpeg), [`Seniors & fixed incomes.jpeg`](Seniors%20&%20fixed%20incomes.jpeg), [`rural populations.jpeg`](rural%20populations.jpeg)) to `1376×768` 2D cartoon illustrations.
-- **`fc35709` — `index.html` Hero Illustration:** Converted [`girl dreaming of food.jpeg`](girl%20dreaming%20of%20food.jpeg) to a matching 2D cartoon illustration.
-- **`174a444` — Sitewide Theme Update (Warm Stone / Driftwood):** Switched all 7 HTML files (`index.html`, `whofaceshunger.html`, `causesoffoodinsecurity.html`, `personalstories.html`, `howyoucanhelp.html`, `quiz.html`, `10 question quiz.html`) and [`manifest.webmanifest`](manifest.webmanifest) to the Warm Stone / Driftwood palette (`--bg: #2b2520`, `--panel: #362f29`, `--panel-hover: #413932`, `--border: #524840`, `--card-bg: #3f3730`, `--ink: #f5f0ea`, `--ink-dim: #cfc4b8`, `--accent: #72a681`, `--ring: #e5a93b`).
-- **`0219339` — Standalone Quiz & Offline Polish:** Fixed standalone quiz Help/About dialogs, `localStorage` persistence, service worker precaching (`sw.js`), and `file://` guard across `quiz.html` and `10 question quiz.html`.
+1. **Verify Live GitHub Pages After Build Settles:**
+   - Open `https://ethannorland.github.io/` and confirm the hero `🥣 Empty Bowl →` pill, `#emptybowl` project showcase card + `reference/emptybowl_preview.png`, and footer link all route to `https://ethannorland.github.io/emptybowl/`.
+   - Click the top-left Empty Bowl logo (`#nav-brand`) across pages on `https://ethannorland.github.io/emptybowl/` and confirm it navigates cleanly back to `https://ethannorland.github.io/`.
+2. **Cache / Build Version Alignment:**
+   - Bump `VERSION` in [`sw.js`](sw.js#L3) (currently `"f00000-002"`) whenever editing cached static assets or HTML.
+   - Optionally update `#aboutBuildLine` (`Build f00000-001.`, e.g., [`index.html`](index.html#L2096)) across all 7 HTML files if you want the displayed About build string synced with `sw.js` `VERSION`.
+3. **Optional Polish & Cleanup:**
+   - Run an end-to-end mobile + keyboard accessibility sweep across the vertical budget sliders (`causesoffoodinsecurity.html`), dropped-tab demographic/spectrum cards (`whofaceshunger.html`, `index.html`), audio autoplay unlock behavior (`howyoucanhelp.html`), and locator modals.
+   - Gitignored local review tooling ([`tools/markup-server.py`](tools/markup-server.py) on port `8765`, launched during this session in background task `task-1508`, plus `tools/markup-inject.js`) remains available locally for future copy/markup passes.
 
 ---
 
-## What Works
+## Recent Changes (Since `310290d` Handoff)
 
-- **Universal Top Navigation:** Consistent header on all pages linking to:
-  - `Empty Bowl` (`index.html`)
-  - `Who Faces Hunger` (`whofaceshunger.html`)
-  - `Causes of Food Insecurity` (`causesoffoodinsecurity.html`)
-  - `Personal Stories` (`personalstories.html`)
-  - `How You Can Help` (`howyoucanhelp.html`)
-- **Visual Identity & Illustration Style:**
-  - Warm Stone / Driftwood palette (`#2b2520` background, `#362f29` panels, `#f5f0ea` body ink, `#72a681` sage green, `#e5a93b` gold accents).
-  - Consistent hand-drawn 2D editorial cartoon / graphic novel artwork (clean dark-ink outlines, soft cel shading, muted earthy gouache/watercolor palette) across `index.html`, `whofaceshunger.html`, `personalstories.html`, and 3 of 4 pillars in `howyoucanhelp.html`.
-  - Empty green ceramic bowl emblem ([`icon.svg`](icon.svg)) and generated PWA PNG icons (`icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`).
+- **Cross-Site Linking Between Empty Bowl & Portfolio (`3e998a4` + Portfolio `1570ede`):**
+  - Updated `#nav-brand` (`class="brand-group"`) across all 7 HTML pages ([`index.html`](index.html), [`whofaceshunger.html`](whofaceshunger.html), [`causesoffoodinsecurity.html`](causesoffoodinsecurity.html), [`personalstories.html`](personalstories.html), [`howyoucanhelp.html`](howyoucanhelp.html), [`quiz.html`](quiz.html), [`10 question quiz.html`](10%20question%20quiz.html)) from `./` to `https://ethannorland.github.io/` (`title="Visit Ethan Norland's portfolio website"`). Kept the `Empty Bowl` nav pill (`btn-nav-home`) pointing to `./`.
+  - Updated `/Users/ethannorland/EthanNorland.github.io/index.html` with a hero `🥣 Empty Bowl →` button, full `#emptybowl` Featured Works card + live screenshot (`reference/emptybowl_preview.png`) + 3 highlight cards + quiz/source links, and a footer `Empty Bowl` link.
+- **About Dialog — Credit & Inspiration (`e5b215db`, `e86fa50`, `ad0a9bc`):**
+  - Added an alphabetized **Credit and Inspiration** section with descriptions and website links across all 7 HTML pages: **Antigravity**, **ChatGPT**, **Feeding America**, **GitHub**, **Google Gemini**, **Google Notebook**, **Phillip Renato** (`"Artist, designer, and professor that provided guidance."`), **Suno**, and **ushunger.org**.
+- **Copy & Markup Edits (`72f67af`, `1182b5c`, `623b444`, `3a270d7`, `e402000`, `adb2153`):**
+  - Applied markup edits to `index.html` hero/hub copy, `causesoffoodinsecurity.html` ("Work Hours Reduced"), `howyoucanhelp.html` heading + Choice-Based Volunteering + Smart Donor Guide, `personalstories.html`, and `whofaceshunger.html` college student barrier text.
+- **`howyoucanhelp.html` Music & Icon Cleanup (`67390c4`, `ebea2dc`, `0ca1b5d`, `145c770`):**
+  - Added [`Open_Up_Our_Doors.mp3`](Open_Up_Our_Doors.mp3) background music playback with autoplay unlock and a header `Turn Off Music` toggle (`0ca1b5d`), stripped decorative speaker/pin/building icons (`145c770`), and switched [`sw.js`](sw.js) HTML handling to network-first with `VERSION = "f00000-002"`.
+- **Visual, Portrait & Simulator Refinements (`bd24fdf` → `85e02cd`):**
+  - Completed all 4 `howyoucanhelp.html` 2D cartoons ([`advocating for policy change.jpeg`](advocating%20for%20policy%20change.jpeg) + updated [`stocking mutual adie fridge.jpeg`](stocking%20mutual%20adie%20fridge.jpeg), `bd24fdf`).
+  - Added [`websitevideo.mp4`](websitevideo.mp4) + [`websitevideo-poster.jpg`](websitevideo-poster.jpg) below the High Food Security card on `index.html` and removed the older `7:16 Food Security Video` asset (`21c1468`, `fe8aca1`, `59df7fb`).
+  - Converted Personal Stories portraits ([`Maya.jpeg`](Maya.jpeg), [`Marcus.jpeg`](Marcus.jpeg), [`Evelyn.jpeg`](Evelyn.jpeg)) to anonymous 2D silhouette portraits and refined Evelyn's hairstyle (`ddb9abb`, `85e02cd`).
+  - Converted Elastic Budget Squeeze on `causesoffoodinsecurity.html` to a vertical layout and vertical bars (`7fd4a23`).
+  - Connected active selector tabs/buttons directly into detail panels on `whofaceshunger.html` (`90985bb`) and `index.html` (`f458fd6`).
+  - Added compact 2D cartoon top welcome banner ([`header.jpg`](header.jpg)) on `index.html` (`41b7db7`, `4aad0fc`, `1d8972a`), replaced monospace font stack (`--mono`) with `Verdana` sitewide (`5349cb4`), and simplified mobile quiz modal chrome (`5e77431`, `bab3c1e`).
+
+---
+
+## Current Architecture & Working Features
+
+- **Site Navigation (all 7 HTML pages):**
+  - Brand logo (`#nav-brand`): links to Ethan Norland's portfolio (`https://ethannorland.github.io/`).
+  - Page nav links: `Empty Bowl` (`./`), `Who Faces Hunger` (`whofaceshunger.html`), `Causes of Food Insecurity` (`causesoffoodinsecurity.html`), `Personal Stories` (`personalstories.html`), `How You Can Help` (`howyoucanhelp.html`).
+  - Header utilities: `Quiz 📝` / `Open Quiz`, `Help (?)`, `About` (plus `Turn Off Music` on `howyoucanhelp.html`).
 - **Interactive Modules:**
-  - **10-Question Harvest Bowl Quiz:** Integrated into `index.html` (auto-opens on first visit unless dismissed permanently via `emptybowl_quiz_never_show`, re-launchable from header `Quiz 📝`) and deployed standalone at [`quiz.html`](quiz.html) and [`10 question quiz.html`](10%20question%20quiz.html) (`Food_Insecurity_Quiz.html` redirects to `quiz.html`). Non-bouncing `FOOD_PHYSICS` drop-to-stack SVG mechanics inside the ceramic bowl emblem, 01–10 jump strip, empirical debriefs, summary takeaways, and `localStorage` state (`emptybowl_quiz10_state`).
-  - **`index.html`:** Split `.hero-split` card with USDA definition and cartoon [`girl dreaming of food.jpeg`](girl%20dreaming%20of%20food.jpeg); 4-tier USDA food security spectrum paired with embedded [`Food Security Video.mp4`](Food%20Security%20Video.mp4); navigation hub cards.
-  - **`whofaceshunger.html`:** 5 interactive demographic cards with 2D cartoon illustrations (`1376×768` JPEGs) and barrier breakdowns.
-  - **`causesoffoodinsecurity.html`:** Split hero card pairing "The Interlocking Drivers of Hunger" with click-to-enlarge [`Root_Causes_of_Food_Insecurity3.png`](Root_Causes_of_Food_Insecurity3.png), Budget Elasticity Simulation, and 4 Structural Pillars.
-  - **`personalstories.html`:** 2×2 grid pairing 2D cartoon character portraits ([`Maya.jpeg`](Maya.jpeg), [`Marcus.jpeg`](Marcus.jpeg), [`Evelyn.jpeg`](Evelyn.jpeg)) and narratives with the persistent Personal Reflections & Notes journal.
-  - **`howyoucanhelp.html`:** 4 Action Pillars grid (3 cartoon, 1 photo pending), side-by-side Pantry Finder & Plural Policy Legislator Finder (`.locators-grid`), 7-item interactive action checklist, and client-side + pre-rendered [`action-plan-clipboard.png`](action-plan-clipboard.png) / [`action-plan-clipboard.svg`](action-plan-clipboard.svg) exporter.
-- **PWA, Help & Review Tooling:** [`manifest.webmanifest`](manifest.webmanifest), [`sw.js`](sw.js) precaching, in-page searchable Help modal on every page, About dialog (`Build f00000-001`), and gitignored `tools/markup-server.py` / `tools/markup-inject.js`.
+  - **10-Question Harvest Bowl Quiz:** Integrated modal in `index.html` and standalone pages ([`quiz.html`](quiz.html), [`10 question quiz.html`](10%20question%20quiz.html); [`Food_Insecurity_Quiz.html`](Food_Insecurity_Quiz.html) redirects to `quiz.html`). Persists state via `localStorage` (`emptybowl_quiz10_state`).
+  - **`index.html`:** Compact `header.jpg` banner, `.hero-split` with [`girl dreaming of food.jpeg`](girl%20dreaming%20of%20food.jpeg), connected 4-tier food security spectrum, [`websitevideo.mp4`](websitevideo.mp4), and navigation hub cards.
+  - **`whofaceshunger.html`:** 5 interactive connected demographic cards (`College & University students.jpeg`, `families with children.jpeg`, `low-wage workers.jpeg`, `Seniors & fixed incomes.jpeg`, `rural populations.jpeg`).
+  - **`causesoffoodinsecurity.html`:** Click-to-enlarge [`Root_Causes_of_Food_Insecurity3.png`](Root_Causes_of_Food_Insecurity3.png), vertical Elastic Budget Squeeze simulator, and 4 structural cause cards.
+  - **`personalstories.html`:** 2×2 grid pairing anonymous silhouette portraits ([`Maya.jpeg`](Maya.jpeg), [`Marcus.jpeg`](Marcus.jpeg), [`Evelyn.jpeg`](Evelyn.jpeg)) and narratives with the persistent Personal Reflections & Notes journal.
+  - **`howyoucanhelp.html`:** 4 2D cartoon Action Pillar cards, ZIP/location Pantry Finder & Plural Policy Legislator Finder, 7-item checklist, clipboard PNG/SVG exporter ([`action-plan-clipboard.png`](action-plan-clipboard.png), [`action-plan-clipboard.svg`](action-plan-clipboard.svg)), and `Open_Up_Our_Doors.mp3` audio controller.
 
 ---
 
 ## Operational Notes & Rules Learned
 
-1. All navigation buttons must have tooltips under 25 words and clear accessible names, with an active state corresponding to the current page.
-2. When replacing raster images cleanly in place (same filename, e.g., `1376×768` JPEG), update `width`/`height` attributes in the HTML if the source resolution changed (e.g., `2752×1536` -> `1376×768`) to avoid layout shift, and verify `action-grid` / `demo-selector` rendering in headless Chrome.
-3. For local headless Chrome checks inside the sandbox, always pass `--user-data-dir=/tmp/chrome-headless-check` so Chrome does not fail trying to write outside the sandboxed user profile directory.
-4. `git push origin main` requires unsandboxed execution (`BypassSandbox: true`) for DNS/SSH access to `github.com`.
-5. Interactive exports and linear narrative presentation remain core UX constraints across checklist, journal, and personal story modules.
+1. **Navigation distinction:** `#nav-brand` (the bowl emblem + `Empty Bowl` brand lockup) routes to `https://ethannorland.github.io/`, while the `.nav-item#btn-nav-home` button stays linked to `./` for in-site navigation. Keep both distinct when editing headers across all 7 HTML files.
+2. **About modal parity:** Because each page has inline Help and About markup, any change to **Credit and Inspiration** or `#aboutBuildLine` must be replicated consistently across all 7 HTML pages (`index.html`, `whofaceshunger.html`, `causesoffoodinsecurity.html`, `personalstories.html`, `howyoucanhelp.html`, `quiz.html`, `10 question quiz.html`).
+3. **Headless Chrome verification:** Inside the terminal sandbox, Google Chrome fails Seatbelt / profile initialization (`Failed to create a unique user data directory` / GPU sandbox exit code 133). Pass `--user-data-dir=/tmp/...` and run Chrome screenshot checks unsandboxed (`BypassSandbox: true`) when visual verification is needed.
+4. **Git pushes to GitHub:** `git push origin main` (SSH) fails DNS resolution inside the sandbox (`ssh: Could not resolve hostname github.com: -65563`); run `git add` / `git commit` sandboxed first, then `git push origin main` alone with `BypassSandbox: true`.
+5. **Service Worker (`sw.js`):** Precache includes all 7 HTML pages, `header.jpg`, `Open_Up_Our_Doors.mp3`, all illustrations, and SVG/PNG icons (`websitevideo.mp4` is intentionally omitted from precache). Increment `VERSION` in [`sw.js`](sw.js#L3) whenever deploying asset updates.
