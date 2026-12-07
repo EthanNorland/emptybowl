@@ -725,32 +725,46 @@
   }
 
   /* Update notification banner */
+  #updateBanner[hidden] { display: none !important; }
   #updateBanner {
     position: fixed;
     bottom: 48px;
     right: 14px;
     background: var(--panel);
     border: 1px solid var(--accent);
-    border-radius: 8px;
-    padding: 10px 14px;
+    border-radius: 10px;
+    padding: 10px 12px;
     font-size: 12px;
+    color: var(--ink);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     z-index: 10001;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   }
-
-  #updateBanner button {
+  #updateBanner #btnReloadUpdate {
     background: #467653;
     color: #fff;
-    border: none;
-    border-radius: 4px;
-    padding: 4px 8px;
+    border: 1px solid #5a8f68;
+    border-radius: 6px;
+    padding: 5px 10px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
+  #updateBanner #btnReloadUpdate:hover { background: #558963; }
+  #updateBanner #btnDismissUpdate {
+    background: transparent;
+    color: var(--ink-dim);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    line-height: 1;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #updateBanner #btnDismissUpdate:hover { color: var(--ink); border-color: var(--ink-dim); }
 
 
     /* ========================================================
@@ -1735,12 +1749,13 @@
   </main>
 
   <!-- Version Pill -->
-  <button id="versionChip" title="Tap to check for updates">f00000-090 ↻</button>
+  <button id="versionChip" data-version="f00000-091" title="Click to check for and install the latest version">f00000-091 ↻</button>
 
-  <!-- Update Banner (hidden by default) -->
-  <div id="updateBanner" hidden>
-    <span>A new build has installed.</span>
-    <button id="btnReloadUpdate">Reload</button>
+  <!-- Update Banner (hidden unless a newer build is ready) -->
+  <div id="updateBanner" hidden role="status" aria-live="polite">
+    <span>New update ready</span>
+    <button type="button" id="btnReloadUpdate">Update Now</button>
+    <button type="button" id="btnDismissUpdate" aria-label="Dismiss update notice" title="Dismiss">&times;</button>
   </div>
 
     <!-- Food Insecurity Harvest Quiz Modal (10 Questions & Interactive Bowl) -->
@@ -2093,7 +2108,7 @@
         <strong>Empty Bowl</strong> — An interactive exploration of food insecurity: understanding the systemic crisis of access, nutrition, and dignity.
       </p>
       <p>By Ethan Norland, written with Gemini.</p>
-      <p id="aboutBuildLine" style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-090 (90 updates).</p>
+      <p id="aboutBuildLine" style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-091 (91 updates).</p>
       <p style="font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;">
         © 2026 Ethan Norland. All rights reserved. <a href="https://EthanNorland.github.io/" target="_blank" rel="noopener">Portfolio</a>
       </p>
@@ -2144,7 +2159,7 @@
 const APP = {
   name: "Empty Bowl",
   id: "emptybowl",
-  version: "f00000-090",
+  version: "f00000-091",
   author: "Ethan Norland"
 };
 
@@ -2254,54 +2269,7 @@ const aboutDialog = document.getElementById("aboutDialog");
 document.getElementById("btn-about-toggle").onclick = () => aboutDialog.showModal();
 document.getElementById("btnCloseAbout").onclick = () => aboutDialog.close();
 
-// Version Pill & Service Worker Update check
-const versionChip = document.getElementById("versionChip");
-versionChip.textContent = APP.version + " ↻";
-
-const SW_ON = "serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:") && !["localhost", "127.0.0.1"].includes(location.hostname);
-if (SW_ON) {
-  navigator.serviceWorker.register("sw.js").then(reg => {
-    reg.addEventListener("updatefound", () => {
-      const nw = reg.installing;
-      if (!nw) return;
-      nw.addEventListener("statechange", () => {
-        if (nw.state === "installed" && navigator.serviceWorker.controller) {
-          document.getElementById("updateBanner").hidden = false;
-        }
-      });
-    });
-  });
-}
-
-async function checkForUpdate() {
-  if (!SW_ON) {
-    versionChip.textContent = APP.version + " (dev)";
-    setTimeout(() => versionChip.textContent = APP.version + " ↻", 1500);
-    return;
-  }
-  const reg = await navigator.serviceWorker.getRegistration();
-  if (!reg) { location.reload(); return; }
-  try {
-    await reg.update();
-    if (reg.waiting) {
-      document.getElementById("updateBanner").hidden = false;
-    } else {
-      versionChip.textContent = APP.version + " ✓ latest";
-      setTimeout(() => versionChip.textContent = APP.version + " ↻", 2000);
-    }
-  } catch (err) {
-    versionChip.textContent = APP.version + " (offline)";
-    setTimeout(() => versionChip.textContent = APP.version + " ↻", 2000);
-  }
-}
-versionChip.onclick = checkForUpdate;
-
-document.getElementById("btnReloadUpdate")?.addEventListener("click", () => {
-  navigator.serviceWorker.getRegistration().then(reg => {
-    reg?.waiting?.postMessage("SKIP_WAITING");
-    location.reload();
-  });
-});
+// Version Pill & Service Worker Updates handled by update-manager.js
 
 
 // ==========================================
@@ -3083,5 +3051,6 @@ window.__markupContext = () => ({
   quizOpen: quizDialog ? quizDialog.open : false
 });
 </script>
+<script src="update-manager.js"></script>
 </body>
 </html>

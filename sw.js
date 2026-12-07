@@ -1,6 +1,6 @@
 // Service Worker for Food Insecurity
 const APP_ID = "emptybowl";
-const VERSION = "f00000-090";
+const VERSION = "f00000-091";
 const CACHE = APP_ID + "-" + VERSION;
 const FILES = [
   "./",
@@ -12,6 +12,7 @@ const FILES = [
   "./quiz.html",
   "./10 question quiz.html",
   "./Food_Insecurity_Quiz.html",
+  "./update-manager.js",
   "./header.jpg",
   "./Open_Up_Our_Doors.mp3",
   "./Maya.jpeg",
@@ -41,11 +42,14 @@ const FILES = [
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(CACHE).then(c =>
-      c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))
-    )
+    caches.open(CACHE)
+      .then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))
+      .then(() => {
+        if (!self.registration.active) {
+          return self.skipWaiting();
+        }
+      })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", e => {

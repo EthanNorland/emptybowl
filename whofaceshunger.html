@@ -456,6 +456,23 @@
     backdrop-filter: blur(4px); border: 1px solid var(--border); border-radius: 12px;
     padding: 4px 10px; cursor: pointer; z-index: 10000;
   }
+  #updateBanner[hidden] { display: none !important; }
+  #updateBanner {
+    position: fixed; bottom: 48px; right: 14px; background: var(--panel);
+    border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px;
+    font-size: 12px; color: var(--ink); display: flex; align-items: center;
+    gap: 8px; z-index: 10001; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+  #updateBanner #btnReloadUpdate {
+    background: #467653; color: #fff; border: 1px solid #5a8f68;
+    border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  #updateBanner #btnReloadUpdate:hover { background: #558963; }
+  #updateBanner #btnDismissUpdate {
+    background: transparent; color: var(--ink-dim); border: 1px solid var(--border);
+    border-radius: 6px; width: 24px; height: 24px; line-height: 1; font-size: 14px; cursor: pointer;
+  }
+  #updateBanner #btnDismissUpdate:hover { color: var(--ink); border-color: var(--ink-dim); }
 
   @media (max-width: 768px) {
     header.site-header { padding: 10px; }
@@ -592,7 +609,14 @@
   </main>
 
   <!-- Version Pill -->
-  <button id="versionChip" title="Tap to check for updates">f00000-090 ↻</button>
+  <button id="versionChip" data-version="f00000-091" title="Click to check for and install the latest version">f00000-091 ↻</button>
+
+  <!-- Update Banner (hidden unless a newer build is ready) -->
+  <div id="updateBanner" hidden role="status" aria-live="polite">
+    <span>New update ready</span>
+    <button type="button" id="btnReloadUpdate">Update Now</button>
+    <button type="button" id="btnDismissUpdate" aria-label="Dismiss update notice" title="Dismiss">&times;</button>
+  </div>
 
   <!-- Help Dialog -->
   <dialog id="helpDialog">
@@ -616,7 +640,7 @@
         <strong>Empty Bowl</strong> — An interactive exploration of food insecurity: who faces hunger, root causes, lived experiences, and tangible community action.
       </p>
       <p>By Ethan Norland, written with Gemini.</p>
-      <p style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-090 (90 updates).</p>
+      <p style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-091 (91 updates).</p>
       <p style="font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;">
         © 2026 Ethan Norland. All rights reserved. <a href="https://EthanNorland.github.io/" target="_blank" rel="noopener">Portfolio</a>
       </p>
@@ -789,17 +813,11 @@ const aboutDialog = document.getElementById("aboutDialog");
 document.getElementById("btn-about-toggle").onclick = () => aboutDialog.showModal();
 document.getElementById("btnCloseAbout").onclick = () => aboutDialog.close();
 
-// Version Pill
-const versionChip = document.getElementById("versionChip");
-versionChip.onclick = () => {
-  versionChip.textContent = "f00000-090 (verified)";
-  setTimeout(() => versionChip.textContent = "f00000-090 ↻", 1500);
-};
-
 window.__markupContext = () => ({
   screen: "who-faces-hunger",
-  version: "f00000-090"
+  version: "f00000-091"
 });
 </script>
+<script src="update-manager.js"></script>
 </body>
 </html>

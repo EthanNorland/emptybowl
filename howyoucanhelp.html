@@ -780,6 +780,23 @@
     backdrop-filter: blur(4px); border: 1px solid var(--border); border-radius: 12px;
     padding: 4px 10px; cursor: pointer; z-index: 10000;
   }
+  #updateBanner[hidden] { display: none !important; }
+  #updateBanner {
+    position: fixed; bottom: 48px; right: 14px; background: var(--panel);
+    border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px;
+    font-size: 12px; color: var(--ink); display: flex; align-items: center;
+    gap: 8px; z-index: 10001; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+  #updateBanner #btnReloadUpdate {
+    background: #467653; color: #fff; border: 1px solid #5a8f68;
+    border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  #updateBanner #btnReloadUpdate:hover { background: #558963; }
+  #updateBanner #btnDismissUpdate {
+    background: transparent; color: var(--ink-dim); border: 1px solid var(--border);
+    border-radius: 6px; width: 24px; height: 24px; line-height: 1; font-size: 14px; cursor: pointer;
+  }
+  #updateBanner #btnDismissUpdate:hover { color: var(--ink); border-color: var(--ink-dim); }
 
   @media (max-width: 960px) {
     .locators-grid {
@@ -1027,7 +1044,14 @@
   </main>
 
   <!-- Version Pill -->
-  <button id="versionChip" title="Tap to check for updates">f00000-090 ↻</button>
+  <button id="versionChip" data-version="f00000-091" title="Click to check for and install the latest version">f00000-091 ↻</button>
+
+  <!-- Update Banner (hidden unless a newer build is ready) -->
+  <div id="updateBanner" hidden role="status" aria-live="polite">
+    <span>New update ready</span>
+    <button type="button" id="btnReloadUpdate">Update Now</button>
+    <button type="button" id="btnDismissUpdate" aria-label="Dismiss update notice" title="Dismiss">&times;</button>
+  </div>
 
   <!-- Help Dialog -->
   <dialog id="helpDialog">
@@ -1051,7 +1075,7 @@
         <strong>Empty Bowl</strong> — An interactive exploration of food insecurity: who faces hunger, root causes, lived experiences, and tangible community action.
       </p>
       <p>By Ethan Norland, written with Gemini.</p>
-      <p style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-090 (90 updates).</p>
+      <p style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-091 (91 updates).</p>
       <p style="font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;">
         © 2026 Ethan Norland. All rights reserved. <a href="https://EthanNorland.github.io/" target="_blank" rel="noopener">Portfolio</a>
       </p>
@@ -1530,7 +1554,7 @@ function buildClipboardSvg(state = [], userNotes = "") {
     </g>
     <text x="200" y="162" class="font-title" font-size="28" letter-spacing="-0.01em">EMPTY BOWL</text>
     <text x="200" y="184" class="font-sans" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#558963" text-transform="uppercase">Community Action Plan &amp; Smart Donor Field Guide</text>
-    <text x="200" y="202" class="font-mono" font-size="11" fill="#787167">Generated: ${dateStr} · Build f00000-090 · https://EthanNorland.github.io/emptybowl/</text>
+    <text x="200" y="202" class="font-mono" font-size="11" fill="#787167">Generated: ${dateStr} · Build f00000-091 · https://EthanNorland.github.io/emptybowl/</text>
     <line x1="130" y1="222" x2="910" y2="222" stroke="#ded6c8" stroke-width="1.5"/>
     <text x="130" y="254" class="font-mono" font-size="12" font-weight="700" letter-spacing="0.1em" fill="#b37f22" text-transform="uppercase">01 · COMMUNITY ACTION COMMITMENTS</text>
     ${itemsSvg}
@@ -1582,7 +1606,7 @@ function buildClipboardSvg(state = [], userNotes = "") {
       <line x1="0" y1="0" x2="780" y2="0" stroke="#ded6c8" stroke-width="1.2"/>
       <text x="0" y="26" class="font-sans" font-size="11.5" font-weight="600" fill="#558963">EMPTY BOWL · Lived Realities, Systemic Causes &amp; Tangible Community Solidarity</text>
       <text x="0" y="44" class="font-mono" font-size="10.5" fill="#787167">Author: Ethan Norland · Written with Gemini · All rights reserved © 2026</text>
-      <text x="780" y="32" text-anchor="end" class="font-mono" font-size="11" fill="#b37f22">f00000-090</text>
+      <text x="780" y="32" text-anchor="end" class="font-mono" font-size="11" fill="#b37f22">f00000-091</text>
     </g>
   </g>
   <g id="clipboardClip" filter="url(#clipShadow)">
@@ -1743,13 +1767,6 @@ const aboutDialog = document.getElementById("aboutDialog");
 document.getElementById("btn-about-toggle").onclick = () => aboutDialog.showModal();
 document.getElementById("btnCloseAbout").onclick = () => aboutDialog.close();
 
-// Version Pill
-const versionChip = document.getElementById("versionChip");
-versionChip.onclick = () => {
-  versionChip.textContent = "f00000-090 (verified)";
-  setTimeout(() => versionChip.textContent = "f00000-090 ↻", 1500);
-};
-
 // Background Music Controller ("Open_Up_Our_Doors.mp3")
 const bgMusic = document.getElementById("pageBgMusic");
 const musicBtn = document.getElementById("btn-music-toggle");
@@ -1855,8 +1872,9 @@ if (bgMusic && musicBtn) {
 
 window.__markupContext = () => ({
   screen: "how-you-can-help",
-  version: "f00000-090"
+  version: "f00000-091"
 });
 </script>
+<script src="update-manager.js"></script>
 </body>
 </html>
