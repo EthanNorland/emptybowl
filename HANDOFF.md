@@ -6,7 +6,7 @@
 **Live Deployments:**  
 - Empty Bowl: `https://ethannorland.github.io/emptybowl/`  
 - Portfolio: `https://ethannorland.github.io/`  
-**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-002`), verified across 40 page × viewport combinations (`1440×900` desktop, `768×1024` & `1024×768` tablets, `390×844` & `360×800` phones) in headless Chrome device & touch emulation with zero overflow, zero broken images, and zero console/JS/HTTP errors. Includes compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
+**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-090`, build/commit 90), verified across 40 page × viewport combinations (`1440×900` desktop, `768×1024` & `1024×768` tablets, `390×844` & `360×800` phones) in headless Chrome device & touch emulation with zero overflow, zero broken images, and zero console/JS/HTTP errors. Includes compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
 
 ---
 
@@ -15,8 +15,7 @@
 1. **Cross-Browser / Real Device Spot-Check (Live GitHub Pages):**
    - Check `https://ethannorland.github.io/` and `https://ethannorland.github.io/emptybowl/` in physical Safari (iOS/macOS) and Firefox — headless Chrome passed 40/40 viewport & touch-emulated checks, while Firefox and iOS Simulator (`simctl`) were unavailable locally.
 2. **Cache / Build Version Alignment:**
-   - Bump `VERSION` in [`sw.js`](sw.js#L3) (currently `"f00000-002"`) whenever editing cached static assets or HTML.
-   - Optionally update `#aboutBuildLine` (`Build f00000-001.`, e.g., [`index.html`](index.html#L2096)) across all 7 HTML files if you want the displayed About build string synced with `sw.js` `VERSION`.
+   - Bump `VERSION` in [`sw.js`](sw.js#L3) (currently `"f00000-090"`) alongside `#versionChip`, `#aboutBuildLine`, and page build metadata whenever deploying new updates.
 3. **Optional Cleanup:**
    - Gitignored local review tooling ([`tools/markup-server.py`](tools/markup-server.py) on port `8765`, started in background task `task-1508`, plus `tools/markup-inject.js`) remains available locally for future copy/markup passes.
 
