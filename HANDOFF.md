@@ -1,12 +1,12 @@
 # HANDOFF: Empty Bowl (Food Insecurity)
 
-**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main` @ `f00000-092`, pushed to `origin/main`)  
+**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main` @ `f00000-093`, pushed to `origin/main`)  
 **Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `674453b` on `origin/main` + **uncommitted local anti-slop edits** in `index.html`)  
-**Updated:** 2026-12-08 19:42 EST  
+**Updated:** 2026-12-09 01:37 EST  
 **Live Deployments:**  
-- Empty Bowl: `https://ethannorland.github.io/emptybowl/` (`f00000-092`, 92 updates — includes anti-slop copy pass + USDA Economic Research Service credit under Suno across all 7 HTML pages)  
+- Empty Bowl: `https://ethannorland.github.io/emptybowl/` (`f00000-093`, 93 updates — includes Photoshop + USDA ERS credits across all 7 HTML pages)  
 - Portfolio: `https://ethannorland.github.io/` (currently serving `674453b`)  
-**Status:** Empty Bowl bumped to `f00000-092` and pushed to `origin/main` with the verified anti-slop edits and the new USDA ERS Food Security credit link across all 7 HTML pages. Portfolio repo still has uncommitted local anti-slop edits awaiting remaining review calls.
+**Status:** Empty Bowl bumped to `f00000-093` and pushed to `origin/main` with the Photoshop credit added across all 7 HTML pages. Portfolio repo still has uncommitted local anti-slop edits awaiting remaining review calls.
 
 ---
 

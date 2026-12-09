@@ -1,6 +1,6 @@
 // Service Worker for Food Insecurity
 const APP_ID = "emptybowl";
-const VERSION = "f00000-092";
+const VERSION = "f00000-093";
 const CACHE = APP_ID + "-" + VERSION;
 const FILES = [
   "./",

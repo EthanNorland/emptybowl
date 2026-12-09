@@ -2,7 +2,7 @@
 
 An interactive editorial instrument exploring food insecurity: who faces hunger, root structural causes, lived personal experiences, and actionable pathways for community solidarity.
 
-- **Current Build:** `f00000-092` (92 updates)
+- **Current Build:** `f00000-093` (93 updates)
 - **Identity:** *Empty Bowl* (Subtitle: *Food Insecurity*)
 - **Live Target:** `https://EthanNorland.github.io/emptybowl/`
 
