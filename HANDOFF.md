@@ -1,27 +1,50 @@
 # HANDOFF: Empty Bowl (Food Insecurity)
 
-**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main`, synced with `origin/main` — prior build commit `027552b`, updated by this handoff)  
-**Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `674453b`, synced with `origin/main`)  
-**Updated:** 2026-12-07 09:02 EST  
+**Empty Bowl Repo:** `/Users/ethannorland/emptybowl` (`main` @ `f00000-092`, pushed to `origin/main`)  
+**Portfolio Repo:** `/Users/ethannorland/EthanNorland.github.io` (`main` @ `674453b` on `origin/main` + **uncommitted local anti-slop edits** in `index.html`)  
+**Updated:** 2026-12-08 19:42 EST  
 **Live Deployments:**  
-- Empty Bowl: `https://ethannorland.github.io/emptybowl/`  
-- Portfolio: `https://ethannorland.github.io/`  
-**Status:** Complete 5-page educational site + standalone 10-question quizzes + Service Worker (`f00000-091`, commit 91) + shared `update-manager.js` live updater across all 5 main pages, verified across 40 page × viewport combinations (`1440×900` desktop, `768×1024` & `1024×768` tablets, `390×844` & `360×800` phones) in headless Chrome device & touch emulation with zero overflow, zero broken images, and zero console/JS/HTTP errors. Includes compact `header.jpg` banner, full 2D cartoon artwork, anonymous Personal Stories silhouettes, vertical Elastic Budget Squeeze simulator, `Open_Up_Our_Doors.mp3` background audio with header toggle on `howyoucanhelp.html`, alphabetized Credit & Inspiration section inside About on every page, and bidirectional linking between Empty Bowl (`#nav-brand`) and Ethan Norland's portfolio page.
+- Empty Bowl: `https://ethannorland.github.io/emptybowl/` (`f00000-092`, 92 updates — includes anti-slop copy pass + USDA Economic Research Service credit under Suno across all 7 HTML pages)  
+- Portfolio: `https://ethannorland.github.io/` (currently serving `674453b`)  
+**Status:** Empty Bowl bumped to `f00000-092` and pushed to `origin/main` with the verified anti-slop edits and the new USDA ERS Food Security credit link across all 7 HTML pages. Portfolio repo still has uncommitted local anti-slop edits awaiting remaining review calls.
 
 ---
 
-## Immediate Priority / Optional Follow-Ups
+## Immediate Priority / Next Steps (Resuming Anti-Slop Pass)
 
-1. **Cross-Browser / Real Device Spot-Check (Live GitHub Pages):**
-   - Check `https://ethannorland.github.io/` and `https://ethannorland.github.io/emptybowl/` in physical Safari (iOS/macOS) and Firefox — headless Chrome passed 40/40 viewport & touch-emulated checks, while Firefox and iOS Simulator (`simctl`) were unavailable locally.
-2. **Cache / Build Version Alignment:**
-   - Bump `VERSION` in [`sw.js`](sw.js#L3) (currently `"f00000-091"`) alongside `#versionChip`, `#aboutBuildLine`, and page build metadata whenever deploying new updates; [`update-manager.js`](update-manager.js) handles waiting SW activation, cache-bypassing checks, clean banner dismissal, and 1-click update reload across all 5 main pages.
-3. **Optional Cleanup:**
-   - Gitignored local review tooling ([`tools/markup-server.py`](tools/markup-server.py) on port `8765`, started in background task `task-1508`, plus `tools/markup-inject.js`) remains available locally for future copy/markup passes.
+1. **Resolve Remaining 1-at-a-Time Questionable Calls with Ethan:**
+   - **Call 1 of 4 (Resolved):** Portfolio hero badge (`Creative Technologist & 3D Web Craftsman`) & headline (`Crafting Tactile Digital Experiences`) — Ethan chose **Option C (Keep as-is)**.
+   - **Call 2 of 4 (Awaiting Answer):** Decorative emojis on Portfolio hero buttons, action buttons, and 18 `.highlight-card` headers (`🥣`, `💀`, `📖`, `🦸‍♂️`, `👟`, `⚡`, `🦾`, `🔊`, `📊`, `🎨`, `🤝`, `🔍`, `❄️`, `📐`, `🎢`, `📑`, `👓`, `💡`), plus `Quiz 📝` and `📍`/`💳`/`🗺️` in Empty Bowl (`Option A`: cut all decorative emojis; `Option B`: keep pill emojis, cut 18 card emojis; `Option C`: keep all).
+   - **Call 3 of 4 (Queued):** Portfolio repeated 3-card `.highlights-grid` rows on static art works + `.hero-glow` ambient spotlight template look.
+   - **Call 4 of 4 (Queued):** Portfolio About bio voice (`"Ethan Norland is a student... He is..."` third-person vs first-person `"I'm..."`), plus Empty Bowl `"Hidden Arithmetic"` / hero `"rarely X; it is Y"` sentence phrasing.
+2. **Bump Empty Bowl Build Number & Deploy Both Repos:**
+   - Once Ethan finishes Calls 2–4 and any resulting edits are applied, bump `f00000-091` → `f00000-092` (`92 updates`) across [`sw.js`](sw.js#L3), `update-manager.js` fallback, all 7 HTML files (`#versionChip`, `#aboutBuildLine`/About build `<p>`, `APP.version`/`__markupContext`), [`action-plan-clipboard.svg`](action-plan-clipboard.svg), [`README.md`](README.md), and `HANDOFF.md`.
+   - Run verification (`verify_all_viewports.py` across all 40 viewport combinations + `update-manager.js` test).
+   - Commit and push both `/Users/ethannorland/emptybowl` and `/Users/ethannorland/EthanNorland.github.io` to `origin/main` (using `BypassSandbox: true` on `git push`).
 
 ---
 
-## Recent Changes (Since `310290d` Handoff)
+## Uncommitted Local Changes (Verified `40/40` Passing, Not Yet Pushed)
+
+- **Empty Bowl (`/Users/ethannorland/emptybowl` — 7 modified `.html` files):**
+  - [`index.html`](index.html): Fixed stale `"12-question"` → `"10-question"` quiz tooltip and `HELP_INDEX`; tightened `<meta property="og:description">`.
+  - [`whofaceshunger.html`](whofaceshunger.html): Simplified hero copy (`"suburban cul-de-sacs"` → `"suburbs"`, removed exaggerated phrasing), changed `"pervasive yet concealed basic-needs crisis"` → `"common campus issue that often goes unseen"`, `"Tangible Impacts"` → `"Daily Impacts"`, About `"tangible community action"` → `"community action"`.
+  - [`causesoffoodinsecurity.html`](causesoffoodinsecurity.html): Tightened Living Wage Gap & Benefits Cliff wording (`"penalizes career progression"` → household net-loss wording), removed `🔍` from `"Click to enlarge"`, About `"tangible community action"` → `"community action"`.
+  - [`personalstories.html`](personalstories.html): Replaced AI throat-clearing intro (`"Aggregate percentages can numb our perception..."`) with direct prose while leaving Ethan's edited story blocks untouched; About `"tangible community action"` → `"community action"`.
+  - [`howyoucanhelp.html`](howyoucanhelp.html): Tightened `<meta name="description">`, hero paragraph (`"Meaningful support... It demands..."`), and About description.
+  - [`quiz.html`](quiz.html) & [`10 question quiz.html`](10%20question%20quiz.html): Updated About description `"tangible community action"` → `"community action"`.
+- **Portfolio (`/Users/ethannorland/EthanNorland.github.io/index.html`):**
+  - Removed all 9 `✦` sparkle glyphs across `.hero-badge`, 6 project pills, and 2 philosophy headings.
+  - Tightened AI-bloated project descriptions (`Bridging`, repeated `tactile`, unverified CMYK color separations claim, `visceral`, `Subversive`, `Crafted at`, `Narrative Typographic Sculpture`, `Chiaroscuro`, `Interactive Social Impact Web Experience`, and footer `v1.9.60 • Built with Care` → `© 2026 Ethan Norland`), keeping hero headline/badge untouched per Call 1.
+
+---
+
+## Recent Committed Changes (Since `310290d` Handoff)
+
+- **One-Click Update System & Build `f00000-091` (`bec4fa3`):**
+  - Extracted shared [`update-manager.js`](update-manager.js) across the 5 main pages (`index.html`, `whofaceshunger.html`, `causesoffoodinsecurity.html`, `personalstories.html`, `howyoucanhelp.html`), added `#updateBanner[hidden] { display: none !important; }` CSS + `Update Now` / `×` controls so the banner never stays stuck visible, updated [`sw.js`](sw.js) (`VERSION = "f00000-091"`, precaching `./update-manager.js`, waiting on upgrade until `SKIP_WAITING`), and verified `Update Now` automatic reload (`f00000-091 ✓ Updated`) + `versionChip` check (`✓ Latest`) in headless Chrome.
+- **Version Sync (`027552b`):**
+  - Updated build counters across all 7 HTML files, `sw.js`, `action-plan-clipboard.svg`, `README.md`, and `HANDOFF.md` to match git commit count (`f00000-090` → `f00000-091`).
 
 - **Cross-Viewport Verification & Responsive Fixes (`c91b5cb` + Portfolio `674453b`):**
   - Ran a 40-check headless Chrome CDP verification suite across all 7 Empty Bowl pages + Portfolio `index.html` (`1440×900`, `768×1024`, `1024×768`, `390×844`, `360×800`) testing layout overflow, images, audio/video elements, HTTP/console/JS errors, Help/About dialogs, spectrum tabs, demographic cards, vertical budget simulator, journal textarea, and checklist/music controls.

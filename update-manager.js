@@ -15,7 +15,7 @@
     (typeof APP !== "undefined" && APP && APP.version) ||
     chip.dataset.version ||
     chip.textContent.replace(/[^a-z0-9-]/gi, " ").trim().split(/\s+/)[0] ||
-    "f00000-091";
+    "f00000-092";
 
   const FLAG_UPDATED = "emptybowl_updated_notice";
   const allowSw =

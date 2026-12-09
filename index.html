@@ -6,7 +6,7 @@
 <title>Food Insecurity · Overview</title>
 <meta name="description" content="An interactive exploration of food insecurity: understanding the systemic crisis of access, nutrition, and dignity.">
 <meta property="og:title" content="Food Insecurity">
-<meta property="og:description" content="A comprehensive framework examining who faces hunger, root causes, lived experiences, and tangible ways to help.">
+<meta property="og:description" content="A guide examining who faces hunger, root causes, personal accounts, and practical ways to help.">
 <meta property="og:image" content="icon-512.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1593,7 +1593,7 @@
 
       <!-- Utility Actions -->
       <div class="header-actions">
-        <button class="tool-btn" id="btn-quiz-toggle" title="Take the interactive 12-question food insecurity quiz">Quiz 📝</button>
+        <button class="tool-btn" id="btn-quiz-toggle" title="Take the interactive 10-question food insecurity quiz">Quiz 📝</button>
         <button class="tool-btn" id="btn-help-toggle" title="Searchable Help and control locator">Help (?)</button>
         <button class="tool-btn" id="btn-about-toggle" title="Project origin, author, and license">About</button>
       </div>
@@ -1749,7 +1749,7 @@
   </main>
 
   <!-- Version Pill -->
-  <button id="versionChip" data-version="f00000-091" title="Click to check for and install the latest version">f00000-091 ↻</button>
+  <button id="versionChip" data-version="f00000-092" title="Click to check for and install the latest version">f00000-092 ↻</button>
 
   <!-- Update Banner (hidden unless a newer build is ready) -->
   <div id="updateBanner" hidden role="status" aria-live="polite">
@@ -2108,7 +2108,7 @@
         <strong>Empty Bowl</strong> — An interactive exploration of food insecurity: understanding the systemic crisis of access, nutrition, and dignity.
       </p>
       <p>By Ethan Norland, written with Gemini.</p>
-      <p id="aboutBuildLine" style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-091 (91 updates).</p>
+      <p id="aboutBuildLine" style="font-family: var(--mono); font-size: 12px; color: var(--ring);">Build f00000-092 (92 updates).</p>
       <p style="font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;">
         © 2026 Ethan Norland. All rights reserved. <a href="https://EthanNorland.github.io/" target="_blank" rel="noopener">Portfolio</a>
       </p>
@@ -2143,6 +2143,9 @@
             <a href="https://suno.com" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">Suno</a> — AI music platform used to generate the Open Up Our Doors song.
           </li>
           <li style="font-size: 12px; line-height: 1.4; color: var(--ink-dim); background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;">
+            <a href="https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">USDA Economic Research Service</a> — Official U.S. food security definitions, prevalence data, and national research.
+          </li>
+          <li style="font-size: 12px; line-height: 1.4; color: var(--ink-dim); background: var(--tag-bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;">
             <a href="https://ushunger.org" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">ushunger.org</a> — Nonprofit addressing food insecurity, systemic barriers, and meal distribution.
           </li>
         </ul>
@@ -2159,13 +2162,13 @@
 const APP = {
   name: "Empty Bowl",
   id: "emptybowl",
-  version: "f00000-091",
+  version: "f00000-092",
   author: "Ethan Norland"
 };
 
 // Help Index for Controls and Sections
 const HELP_INDEX = [
-  { title: "Food Insecurity Quiz", selector: "#btn-quiz-toggle", text: "Take our 12-question interactive briefing quiz to test your knowledge on hunger, definitions, and policy." },
+  { title: "Food Insecurity Quiz", selector: "#btn-quiz-toggle", text: "Take our 10-question interactive quiz on food insecurity definitions, demographics, and support." },
   { title: "Home Navigation", selector: "#btn-nav-home", text: "Return to the main overview page and framework." },
   { title: "Welcome Banner", selector: "#welcomeBanner", text: "Welcome to Empty Bowl illustrated food banner at the top of the home page." },
   { title: "Who Faces Hunger", selector: "#btn-nav-who", text: "Explore demographics and vulnerable populations." },
